@@ -1,102 +1,88 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TaxiDrive - Self Drive & With Driver | Gujarat</title>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxiDrive - Taxi Booking</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f4f7;color:#111}
-header{background:#0b1e3a;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header b{font-size:22px}header b span{color:#ffb400}button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700}
-.btn{background:#ffb400}.btn2{background:#0b1e3a;color:#fff}.btn3{background:#e5e7eb}.card{background:#fff;margin:12px;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}label{font-size:13px;font-weight:700;color:#444}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.car{border:1px solid #eee;border-radius:14px;overflow:hidden;background:#fff}
-.car img{width:100%;height:150px;object-fit:cover}.car div{padding:12px}.badge{background:#e8f5e9;color:#0a7a2e;padding:4px 8px;border-radius:20px;font-size:12px}.red{background:#fde8e8;color:#b91c1c}
-.flex{display:flex;gap:8px;flex-wrap:wrap}.hide{display:none}.topnav{display:flex;gap:8px;overflow:auto;padding:10px 12px;background:#fff;position:sticky;top:58px}
-.topnav button{background:#eef2f7;white-space:nowrap}.topnav button.active{background:#0b1e3a;color:#fff}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}.modal>div{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
-small{color:#666}h2{margin:6px 0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
-</style></head><body>
-<header><b>Taxi<span>Drive</span></b><div><span id="userLabel">Guest</span> <button class="btn" onclick="openLogin()">Login</button></div></header>
-<div class="topnav" id="nav">
-<button class="active" onclick="showTab('home',this)">🏠 Home</button>
-<button onclick="showTab('cars',this)">🚗 Cars</button>
-<button onclick="showTab('mybook',this)">📅 My Bookings</button>
-<button onclick="showTab('hostdash',this)">🧑‍💼 Host Dashboard</button>
-<button onclick="showTab('admin',this)">🛡️ Admin Panel</button>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f5f5f5}
+header{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:24px} header b span{color:#ffb400}
+header button{background:#ffb400;border:0;padding:10px 18px;border-radius:20px;font-weight:bold}
+.hero{background:#ffb400;padding:30px 15px;text-align:center}
+.hero h1{font-size:32px}
+.hero p{margin:10px 0}
+.hero button{background:#111;color:#fff;border:0;padding:12px 25px;border-radius:25px;font-size:16px}
+.card{background:#fff;margin:15px;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px #0002}
+.card img{width:100%;height:180px;object-fit:cover}
+.card div{padding:15px}
+.card h3{margin-bottom:5px}
+.price{color:green;font-weight:bold;margin:8px 0}
+.book{background:#ffb400;border:0;width:100%;padding:12px;border-radius:10px;font-weight:bold;font-size:16px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.form{background:#fff;margin:15px;padding:20px;border-radius:15px}
+nav{display:flex;gap:10px;overflow:auto;padding:10px;background:#fff}
+nav span{background:#eee;padding:8px 15px;border-radius:20px;white-space:nowrap}
+#loginModal{display:none;position:fixed;inset:0;background:#0008;z-index:99;align-items:flex-end;justify-content:center}
+#loginModal.open{display:flex}
+.modal{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:90vh;overflow:auto}
+.closeBtn{background:#eee;border:0;width:100%;padding:13px;border-radius:10px;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header><b>Taxi<span>Drive</span></b><div>Guest <button onclick="openLogin()">Login</button></div></header>
+
+<nav><span>🏠 Home</span><span>🚕 Cars</span><span>📅 My Bookings</span><span>👨‍💼 Host Dashboard</span></nav>
+
+<div class="hero">
+<h1>Book Taxi - Sasti & Fast</h1>
+<p>Ahmedabad • Surat • Vadodara • Rajkot • All Gujarat</p>
+<button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
 </div>
-<div id="home">
-<div class="card"><h2>Self Drive & With Driver Cars in Gujarat</h2><p>Ahmedabad • Surat • Vadodara • Rajkot • Gandhinagar • Bhavnagar • Jamnagar</p>
-<div class="grid"><div><label>Pickup City</label><select id="city"><option>Ahmedabad</option><option>Surat</option><option>Vadodara</option><option>Rajkot</option><option>Gandhinagar</option></select></div>
-<div><label>Trip Type</label><select id="tripType"><option value="self">Self Drive</option><option value="driver">With Driver</option></select></div></div>
-<label>Pickup Date & Time</label><input type="datetime-local" id="pickup">
-<label>Drop Date & Time</label><input type="datetime-local" id="drop">
-<button class="btn" style="width:100%" onclick="showTab('cars',document.querySelectorAll('.topnav button')[1])">Search Cars →</button>
-<small>Min Booking: 4 Hrs • Free Cancellation • Zoomcar Style System</small></div>
-<div class="card"><h3>How It Works - Zoomcar Style</h3><p>1️⃣ Customer KYC: Aadhar + Licence → 2️⃣ Host Lists Car (Age < 7 Years) → 3️⃣ Admin Approves → 4️⃣ Book & Drive</p></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800"><div><h3>🚖 Dzire - Sedan</h3><p>4 Seater • AC • 12 Rs/km</p><p class="price">₹12 / km</p><button class="book" onclick="openLogin()">Book Now</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"><div><h3>🚐 Innova Crysta</h3><p>7 Seater • AC • 16 Rs/km</p><p class="price">₹16 / km</p><button class="book" onclick="openLogin()">Book Now</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"><div><h3>🚙 Ertiga</h3><p>6 Seater • AC • 14 Rs/km</p><p class="price">₹14 / km</p><button class="book" onclick="openLogin()">Book Now</button></div></div>
+
+<div class="form" id="booking">
+<h2>📅 Booking Form</h2>
+<input placeholder="Tamari Name">
+<input placeholder="Mobile Number - 10 Digit">
+<input placeholder="Kya Thi - Pickup">
+<input placeholder="Kya Javanu - Drop">
+<input type="date">
+<button class="book" onclick="alert('Booking Request Mokalai Gayi! Amo Tame Call Karishu')">Confirm Booking</button>
 </div>
-<div id="cars" class="hide"><div class="card"><h2>Available Cars</h2><div id="carList"></div></div></div>
-<div id="mybook" class="hide"><div class="card"><h2>My Bookings</h2><div id="bookList">No bookings yet. Login as Customer to book.</div></div></div>
-<div id="hostdash" class="hide"><div class="card"><h2>Host Dashboard</h2><p>List your car, set price, min hours, pickup/drop location.</p>
-<button class="btn2" onclick="openLogin('host')">Login as Host</button>
-<div id="hostPanel" class="hide">
-<label>Car Name</label><input id="hCar" placeholder="e.g. Swift Dzire 2021">
-<label>Car Photo URL</label><input id="hPhoto" placeholder="Paste image link or leave blank">
-<label>Car Age (Years) - Max 7 Allowed</label><input type="number" id="hAge" placeholder="e.g. 3">
-<label>Car Price / Day (₹)</label><input type="number" id="hPrice" placeholder="e.g. 1800">
-<label>Minimum Booking Hours</label><input type="number" id="hMin" value="4">
-<label>Pickup Location</label><input id="hPick" placeholder="e.g. Ahmedabad - CG Road">
-<label>Drop Location</label><input id="hDrop" placeholder="e.g. Ahmedabad - Airport">
-<label>Car Documents (RC, Insurance, PUC)</label><input type="file"><label>Selfie for Approval</label><input type="file">
-<button class="btn" style="width:100%" onclick="addCar()">+ List My Car - Send for Admin Approval</button>
-<div id="myCars"></div></div></div></div>
-<div id="admin" class="hide"><div class="card"><h2>🛡️ Admin Panel</h2><p>Admin Login: Aadhar + PAN + Mobile + Mail Verification</p>
-<button class="btn2" onclick="openLogin('admin')">Login as Admin</button>
-<div id="adminPanel" class="hide">
-<h3>All Users - Block / Unblock</h3><div id="adminUsers"></div>
-<h3>All Bookings - Open / Close</h3><div id="adminBooks"></div>
-<h3>Host Car Approvals</h3><div id="adminCars"></div>
-<button class="btn3" onclick="toggleBookingSystem()">🔴 Toggle Full Booking System Open / Close</button><p id="sysStatus">System Status: <b style="color:green">OPEN</b></p>
-</div></div></div>
-<div id="loginModal" class="modal hide"><div>
-<h2 id="loginTitle">Login</h2>
-<div class="flex"><button class="btn3" onclick="setRole('customer')">Customer</button><button class="btn3" onclick="setRole('host')">Host</button><button class="btn3" onclick="setRole('admin')">Admin</button></div>
-<p>Role: <b id="roleTxt">customer</b> | OTP Demo: <b>1234</b></p>
-<label>Full Name</label><input id="lName" placeholder="Full Name">
-<label>Profile Photo</label><input type="file" id="lPhoto">
-<label>Mobile Number</label><input id="lMobile" placeholder="10 Digit Mobile">
-<label>Email ID</label><input id="lMail" placeholder="Email">
-<div id="custFields"><label>Aadhar Card (Upload)</label><input type="file"><label>Driving Licence (Upload)</label><input type="file"></div>
-<div id="hostFields" class="hide"><label>Aadhar Card</label><input type="file"><label>Car Document (RC)</label><input type="file"><label>Selfie</label><input type="file"></div>
-<div id="adminFields" class="hide"><label>Aadhar Number</label><input placeholder="Aadhar"><label>PAN Number</label><input placeholder="PAN"></div>
-<button class="btn" style="width:100%" onclick="sendOTP()">Send OTP</button>
-<div id="otpBox" class="hide"><label>Enter OTP - Demo 1234</label><input id="otpIn" placeholder="1234"><button class="btn2" style="width:100%" onclick="verifyOTP()">Verify OTP & Login</button></div>
-<button class="btn3" style="width:100%;margin-top:8px" onclick="closeLogin()">Close</button>
-<small>By login you agree to KYC verification. Aadhar / Licence / PAN verification is required for booking & hosting.</small>
-</div></div>
+
+<div style="text-align:center;padding:20px;color:#888">TaxiDrive © 2026 • Made in Gujarat</div>
+
+<!-- LOGIN MODAL - HAVE AAPOAAP NAHI KHULE -->
+<div id="loginModal" onclick="if(event.target==this) closeLogin()">
+<div class="modal">
+<h2>Login</h2><br>
+<button onclick="alert('Customer Selected')" style="padding:10px;border-radius:20px;border:1px solid #ddd;background:#fff">Customer</button>
+<button onclick="alert('Host Selected')" style="padding:10px;border-radius:20px;border:1px solid #ddd;background:#fff">Host</button>
+<button onclick="alert('Admin Selected')" style="padding:10px;border-radius:20px;border:1px solid #ddd;background:#fff">Admin</button>
+<br><br>
+<p>Role: customer | OTP Demo: <b>1234</b></p><br>
+<label>Full Name</label><input placeholder="Full Name">
+<label>Mobile Number</label><input placeholder="10 Digit Mobile">
+<label>Email ID</label><input placeholder="Email">
+<button class="book" onclick="alert('OTP: 1234')">Send OTP</button>
+<button class="closeBtn" onclick="closeLogin()">Close</button>
+<p style="font-size:12px;color:#888;margin-top:10px">By login you agree to KYC verification.</p>
+</div>
+</div>
+
 <script>
-let role='customer', currentUser=null;
-let cars=JSON.parse(localStorage.getItem('td_cars')||'[]');
-if(cars.length==0){cars=[
-{name:'Maruti Swift - Self Drive',price:1200,age:2,city:'Ahmedabad',type:'self',img:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',host:'Demo Host',status:'Approved',min:4},
-{name:'Hyundai Creta - With Driver',price:2500,age:3,city:'Surat',type:'driver',img:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800',host:'Demo Host',status:'Approved',min:8},
-{name:'Mahindra Thar - Self Drive',price:3500,age:1,city:'Vadodara',type:'self',img:'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800',host:'Demo Host',status:'Approved',min:4}
-];localStorage.setItem('td_cars',JSON.stringify(cars));}
-let bookings=JSON.parse(localStorage.getItem('td_books')||'[]');
-let users=JSON.parse(localStorage.getItem('td_users')||'[]');
-let sysOpen=localStorage.getItem('td_sys')!=='closed';
-function showTab(id,btn){['home','cars','mybook','hostdash','admin'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderCars();renderBooks();renderAdmin();}
-function openLogin(r){if(r) setRole(r);document.getElementById('loginModal').classList.remove('hide');}
-function closeLogin(){document.getElementById('loginModal').classList.add('hide');}
-function setRole(r){role=r;document.getElementById('roleTxt').innerText=r;document.getElementById('custFields').classList.toggle('hide',r!=='customer');document.getElementById('hostFields').classList.toggle('hide',r!=='host');document.getElementById('adminFields').classList.toggle('hide',r!=='admin');document.getElementById('loginTitle').innerText=r.toUpperCase()+' Login - Mobile OTP';}
-function sendOTP(){let m=document.getElementById('lMobile').value;if(m.length<10)return alert('Enter 10 digit mobile');alert('OTP sent to '+m+' | Demo OTP is 1234');document.getElementById('otpBox').classList.remove('hide');}
-function verifyOTP(){if(document.getElementById('otpIn').value!=='1234')return alert('Wrong OTP. Use 1234');let u={name:document.getElementById('lName').value||'User',mobile:document.getElementById('lMobile').value,mail:document.getElementById('lMail').value,role:role,blocked:false};if(!u.name||!u.mobile)return alert('Enter Name & Mobile');currentUser=u;users.push(u);localStorage.setItem('td_users',JSON.stringify(users));document.getElementById('userLabel').innerText=u.name+' ('+role+')';closeLogin();alert('Welcome '+u.name+'! '+role+' Login Success. KYC Verified.');if(role==='host')document.getElementById('hostPanel').classList.remove('hide');if(role==='admin')document.getElementById('adminPanel').classList.remove('hide');renderAdmin();}
-function renderCars(){let t=document.getElementById('tripType')?.value||'self';let html='';cars.filter(c=>c.status==='Approved').forEach((c,i)=>{html+=`<div class="car"><img src="${c.img}"><div><b>${c.name}</b> <span class="badge">${c.type==='self'?'Self Drive':'With Driver'}</span><p>📍 ${c.city} • Age ${c.age} Yrs • Min ${c.min} Hrs • Host: ${c.host}</p><p><b>₹${c.price} / Day</b></p><button class="btn" onclick="bookCar(${i})">Book Now</button></div></div><br>`});document.getElementById('carList').innerHTML=html||'No cars. Host can list.';}
-function bookCar(i){if(!sysOpen)return alert('Booking System is CLOSED by Admin');if(!currentUser||currentUser.role!=='customer')return alert('Please Login as Customer first. Customer needs Aadhar + Licence KYC.');let c=cars[i];let b={car:c.name,price:c.price,user:currentUser.name,mobile:currentUser.mobile,status:'OPEN',date:new Date().toLocaleString()};bookings.push(b);localStorage.setItem('td_books',JSON.stringify(bookings));alert('Booking Confirmed! '+c.name+' - ₹'+c.price);renderBooks();}
-function renderBooks(){document.getElementById('bookList').innerHTML=bookings.filter(b=>!currentUser||b.mobile===currentUser.mobile).map(b=>`<div class="card">🚗 ${b.car} - ₹${b.price} - ${b.status} - ${b.date}</div>`).join('')||'No bookings';}
-function addCar(){let age=+document.getElementById('hAge').value;if(age>7)return alert('Car Age > 7 Years NOT Allowed - Rejected by System');let c={name:document.getElementById('hCar').value||'My Car',price:+document.getElementById('hPrice').value||1500,age:age,city:document.getElementById('hPick').value||'Ahmedabad',type:'self',img:document.getElementById('hPhoto').value||'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800',host:currentUser?currentUser.name:'Host',status:'Pending',min:+document.getElementById('hMin').value||4};cars.push(c);localStorage.setItem('td_cars',JSON.stringify(cars));alert('Car Listed! Waiting for Admin Approval. Car Age Check Passed.');renderCars();renderAdmin();}
-function renderAdmin(){document.getElementById('adminUsers').innerHTML=users.map((u,i)=>`${u.name} - ${u.mobile} - ${u.role} - ${u.blocked?'BLOCKED':'ACTIVE'} <button onclick="toggleUser(${i})">Block/Unblock</button><br>`).join('')||'No users yet';document.getElementById('adminBooks').innerHTML=bookings.map((b,i)=>`${b.car} - ${b.user} - ${b.status} <button onclick="toggleBook(${i})">Open/Close</button><br>`).join('')||'No bookings';document.getElementById('adminCars').innerHTML=cars.map((c,i)=>`${c.name} - Age ${c.age} - ${c.status} <button onclick="approveCar(${i})">Approve</button> <button onclick="removeCar(${i})">Remove Listing</button><br>`).join('');document.getElementById('sysStatus').innerHTML='System Status: <b style="color:'+(sysOpen?'green':'red')+'">'+(sysOpen?'OPEN':'CLOSED')+'</b>';}
-function toggleUser(i){users[i].blocked=!users[i].blocked;localStorage.setItem('td_users',JSON.stringify(users));renderAdmin();}
-function toggleBook(i){bookings[i].status=bookings[i].status==='OPEN'?'CLOSED':'OPEN';localStorage.setItem('td_books',JSON.stringify(bookings));renderAdmin();}
-function approveCar(i){cars[i].status='Approved';localStorage.setItem('td_cars',JSON.stringify(cars));renderAdmin();renderCars();}
-function removeCar(i){cars.splice(i,1);localStorage.setItem('td_cars',JSON.stringify(cars));renderAdmin();renderCars();}
-function toggleBookingSystem(){sysOpen=!sysOpen;localStorage.setItem('td_sys',sysOpen?'open':'closed');renderAdmin();alert('System is now '+(sysOpen?'OPEN':'CLOSED'));}
-renderCars();
-</script></body></html>
+function openLogin(){document.getElementById('loginModal').classList.add('open')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
+// Back button thi pan bandh thase
+window.addEventListener('popstate', closeLogin);
+</script>
+</body>
+</html>
